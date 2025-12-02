@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Journalling",
+  "description": "Simple private journal with export (TXT/CSV/PDF) and wipe function",
+  "version": "2.0",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}

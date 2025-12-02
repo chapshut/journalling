@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Journalling</title>
+  <style>
+    body {width:440px;margin:0;font-family:system-ui,sans-serif;background:#f8f9fc;color:#222;overflow:hidden;}
+    header {text-align:center;padding:20px;background:#5e60ce;color:white;}
+    h1 {margin:0;font-size:26px;font-weight:600;}
+    .container {padding:16px 16px 0;flex:1;display:flex;flex-direction:column;overflow:hidden;}
+    textarea {width:100%;height:90px;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:15px;background:#fff;resize:none;line-height:1.6;margin-bottom:12px;box-sizing:border-box;}
+    .input-row {display:flex;gap:12px;align-items:center;margin-bottom:16px;}
+    input[type=date] {padding:10px 12px;border:2px solid #ddd;border-radius:10px;font-size:14px;}
+    button.main {flex:1;padding:13px;background:#5e60ce;color:white;border:none;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;}
+    button.main:hover {background:#4a4fb8;}
+    .actions {display:flex;gap:12px;margin-bottom:16px;position:relative;flex-wrap:wrap;}
+    #exportBtn {padding:10px 24px;background:#2d3436;color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;}
+    #exportBtn:hover {background:#1e2124;}
+    #importBtn {padding:10px 24px;background:#00b894;color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;}
+    #importBtn:hover {background:#00a085;}
+    #exportMenu {position:absolute;top:44px;left:0;background:white;border:2px solid #ddd;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.15);padding:8px 0;display:none;z-index:1000;min-width:220px;}
+    .export-option {padding:12px 20px;font-size:14px;background:none;border:none;width:100%;text-align:left;cursor:pointer;}
+    .export-option:hover {background:#f1f2f6;}
+    #wipeAll {padding:10px 18px;background:#ff4757;color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;}
+    #wipeAll:hover {background:#e84118;}
+    .list {flex:1;overflow-y:auto;padding-bottom:20px;}
+    .item {background:white;padding:18px;margin-bottom:12px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+    .text {font-size:15.5px;line-height:1.7;margin-bottom:16px;white-space:pre-wrap;color:#2d3436;}
+    .controls {display:flex;gap:12px;align-items:center;justify-content:flex-end;}
+    .date-edit {padding:6px 10px;border:1px solid #ccc;border-radius:8px;font-size:13px;}
+    .edit-btn,.delete-btn {padding:7px 16px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+    .edit-btn {background:#74b9ff;color:white;}
+    .edit-btn:hover {background:#0984e3;}
+    .delete-btn {background:#ff4757;color:white;}
+    .delete-btn:hover {background:#e84118;}
+    .empty {text-align:center;color:#888;padding:80px 20px;font-style:italic;font-size:16px;}
+  </style>
+</head>
+<body>
+  <header><h1>Journalling</h1></header>
+  <div class="container">
+    <textarea id="entryInput" placeholder="Write your thoughts...&#10;Enter = new line&#10;Shift+Enter = add entry"></textarea>
+    <div class="input-row">
+      <input type="date" id="dateInput">
+      <button class="main" id="addBtn">Add Entry</button>
+    </div>
+    <div class="actions">
+      <button id="importBtn">Import CSV</button>
+      <div style="position:relative;">
+        <button id="exportBtn">Export</button>
+        <div id="exportMenu">
+          <button class="export-option" data-format="txt">TXT – Plain Text</button>
+          <button class="export-option" data-format="csv">CSV – Excel / Sheets</button>
+        </div>
+      </div>
+      <button id="wipeAll">Wipe All</button>
+    </div>
+    <div class="list" id="list">
+      <div class="empty">No entries yet – start writing!</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
